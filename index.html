@@ -142,6 +142,11 @@
   .open::after { content: ""; position: absolute; inset: 0; }
   .open:focus-visible { outline: none; }
   .open:focus-visible::after { outline: 3px solid var(--blue); outline-offset: -3px; }
+  .grid .wide { grid-column: 1 / -1; }
+  .grid .wide svg { aspect-ratio: 3.2; }
+  .grid .wide svg g { transform-origin: 240px 100px; }
+  #p-text p + p { margin-top: 10px; }
+  #p-text h4 { margin: 22px 0 6px; padding-top: 10px; border-top: 1.5px solid var(--ink); font-weight: 500; font-size: 18px; line-height: 1.2; letter-spacing: -.02em; text-transform: uppercase; }
   .note { margin-top: 24px; color: var(--muted); font-size: 14px; }
   dialog { width: min(1040px, calc(100% - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 1.5px solid var(--ink); color: var(--ink); overflow: auto; }
   dialog[open] { display: grid; grid-template-columns: 1fr 1fr; }
@@ -203,6 +208,7 @@
     .meta { text-align: left; }
     .grid { grid-template-columns: 1fr 1fr; gap: 24px 6px; }
     .grid svg { padding-top: 34px; }
+    .grid .wide svg { aspect-ratio: 1.8; }
     .open { font-size: 16px; }
     .filters button { padding: 0 11px; font-size: 13px; }
     .filters output { margin-left: 0; }
@@ -389,7 +395,8 @@
       <button type="button" data-filter="office" aria-pressed="false">Office</button>
       <button type="button" data-filter="residential" aria-pressed="false">Residential</button>
       <button type="button" data-filter="public" aria-pressed="false">Waterfront &amp; landmarks</button>
-      <output id="count">9 projects</output>
+      <button type="button" data-filter="ai" aria-pressed="false">AI</button>
+      <output id="count">10 projects</output>
     </div>
     <div class="grid" id="grid">
       <figure data-type="hospitality" data-job="junson" data-item="4"><svg viewBox="0 0 240 280" aria-hidden="true"><g><path d="M48 100h144v144H48z"/><path fill="url(#win)" d="M56 108h128v90H56z"/><path class="cut" d="M104 212h32v32h-32z"/><path d="M76 66h88v26H76z"/><text class="cut" x="120" y="85" text-anchor="middle" font-size="18" font-weight="700">HOTEL</text></g></svg>
@@ -410,8 +417,22 @@
         <figcaption><button class="open" type="button">Seattle office development</button><span>1.1M SF</span><a href="#ggn">Gustafson Guthrie Nichol</a></figcaption></figure>
       <figure data-type="public" data-job="ggn" data-item="1"><svg viewBox="0 0 240 280" aria-hidden="true"><g><path d="M120 72l88 48H32zM40 128h160v14H40zM52 150h20v70H52zM92 150h20v70H92zM128 150h20v70h-20zM168 150h20v70h-20zM36 228h168v16H36z"/></g></svg>
         <figcaption><button class="open" type="button">Historic landmarks</button><span>5 acres, Minnesota</span><a href="#ggn">Gustafson Guthrie Nichol</a></figcaption></figure>
+      <figure class="wide" data-type="ai"><svg viewBox="0 0 480 200" aria-hidden="true"><g><path d="M36 66h104v72H36z"/><path d="M42 72l46 36 46-36" fill="none" stroke="#edf1f5" stroke-width="5"/><path class="ln" d="M156 102h30M176 92l10 10-10 10"/><path d="M204 36h112v132H204z"/><path class="cut" d="M216 50h88v10h-88zM216 74h52v10h-52zM216 98h52v10h-52zM216 122h52v10h-52zM216 146h52v10h-52zM284 74h20v10h-20zM284 122h20v10h-20zM284 146h20v10h-20z"/><path class="cut" d="M286 92h3v22h-3zM289 92l16 6-16 7z"/><path class="ln" d="M332 102h30M352 92l10 10-10 10"/><circle cx="412" cy="102" r="36"/><path d="M396 103l11 11 21-23" fill="none" stroke="#edf1f5" stroke-width="7"/></g></svg>
+        <figcaption><button class="open" type="button">Quarterly Asset Review Agent</button><span>AI concept for real estate investing</span></figcaption>
+        <div class="detail" hidden>
+          <p>A property manager emails an asset's quarterly operating report. The agent pulls net operating income (NOI), occupancy, debt service coverage and renovation spend, updates the asset tracker, and compares them to last quarter and the original underwriting.</p>
+          <p><b>Sees:</b> the asset management inbox and tracker. <b>Can't:</b> email property managers, tenants or lenders, or edit the investor report.</p>
+          <h4>The Manager's Question</h4>
+          <p>A person approves every red flag (e.g. debt service coverage under 1.25x, or a major lease expiring within 12 months) before it reaches the investment committee.</p>
+          <p><b>If wrong:</b> a misread unit or a missed flag sends bad numbers to investors, and the team misses the window to renew a key tenant or talk to the lender early.</p>
+          <h4>What It Is</h4>
+          <p>Works for a real estate investment team: turns each property's quarterly report into a tracked, flagged record.</p>
+          <h4>What's New at This Step</h4>
+          <p><b>Adds:</b> no one has to ask. A new report arriving starts it, and it works inside the team's existing tracker and Slack.</p>
+          <p><b>Leaves to the right:</b> acting on its findings, like negotiating a lease, approving a contractor's change order or reporting to investors, without a person checking.</p>
+        </div></figure>
     </div>
-    <p class="note">Drawings are illustrations, not images of the projects.</p>
+    <p class="note">Drawings are illustrations, not images of the projects. The AI concept is an idea, not a built product, and its thresholds are examples.</p>
   </section>
 
   <dialog id="project" aria-labelledby="p-title">
@@ -420,7 +441,7 @@
       <button class="btn" id="p-close" type="button">Close</button>
       <h3 id="p-title"></h3>
       <p class="about" id="p-meta"></p>
-      <p id="p-text"></p>
+      <div id="p-text"></div>
       <div class="steps">
         <button class="btn" id="p-prev" type="button">&larr; Previous</button>
         <button class="btn" id="p-next" type="button">Next &rarr;</button>
@@ -504,10 +525,14 @@
     art.replaceChildren(g.querySelector('svg, img').cloneNode(true));
     art.style.color = g.style.color;
     byId('p-title').textContent = g.querySelector('.open').textContent;
-    byId('p-meta').textContent = [place && place.textContent, g.querySelector('figcaption a').textContent,
-      job.querySelector('.role').textContent, job.querySelector('.meta span:last-child').textContent]
+    var detail = g.querySelector('.detail');
+    byId('p-meta').textContent = (detail ? [place.textContent] :
+      [place && place.textContent, g.querySelector('figcaption a').textContent,
+        job.querySelector('.role').textContent, job.querySelector('.meta span:last-child').textContent])
       .filter(Boolean).join(' / ');
-    byId('p-text').textContent = job.querySelectorAll('li')[g.dataset.item].textContent;
+    if (detail) byId('p-text').replaceChildren.apply(byId('p-text'), detail.cloneNode(true).children);
+    else byId('p-text').textContent = job.querySelectorAll('li')[g.dataset.item].textContent;
+    dialog.scrollTop = 0;
     byId('p-prev').hidden = byId('p-next').hidden = list.length < 2;
   }
   figs.forEach(function (g) {

@@ -30,8 +30,9 @@ Everything pushed to the repository is public, including files no page links to 
 - **Navigation:** a slim sticky bar with plain text links and a mile counter that reaches 26.2 at the bottom of the page.
 - **Layout:** thin black rules, square tiles, a filterable portfolio grid, and a sticky employer list.
 - **Play:** running and architecture details (race bib, track, building drawings). Playful copy must not invent facts.
-- **Section order:** follow the CV: contact details, Education, Experience, Portfolio (site only, drawn from the CV), Additional Information.
+- **Section order:** follow the CV: contact details, Education, Experience, Portfolio (site only: CV projects, then AI concepts), Additional Information.
 - **Wording:** keep the CV's job titles, dates, numbers, and bullet text as written.
+- **AI concepts:** label them as concepts, never as built products or work done for an employer.
 
 ## Technical
 
