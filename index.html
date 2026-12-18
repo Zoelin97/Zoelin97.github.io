@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoe (Zhuoying) Lin</title>
+<meta name="description" content="Zoe Lin: Columbia MBA candidate in Finance, with a background in architecture and real estate.">
+<meta name="theme-color" content="#1f3fe0">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #ffffff;
+    --sky: #cfe2fb;
+    --tile: #edf1f5;
+    --ink: #0c1016;
+    --muted: #56606c;
+    --blue: #1f3fe0;
+    --orange: #ff5a1f;
+    --gutter: clamp(16px, 2vw, 28px);
+    --nav: 56px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav) + 16px); }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 17px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+  ul { padding: 0; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 16px; top: 16px; z-index: 20; background: #fff; padding: 10px 16px; }
+  .caps, h1, h2, h3, nav, .promo, .btn { text-transform: uppercase; }
+  .btn {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+    border: 1.5px solid currentColor; border-radius: 5px; background: none;
+    font-size: 16px; letter-spacing: -.01em; text-decoration: none; white-space: nowrap;
+  }
+  .btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  /* Promo strip and navigation */
+  .promo {
+    display: flex; justify-content: space-between; gap: 16px;
+    padding: 9px var(--gutter); background: var(--blue); color: #fff;
+    font-size: 14px; text-decoration: none;
+  }
+  .promo span:last-child { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+  .bar { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1.5px solid var(--ink); }
+  nav { display: flex; align-items: center; gap: 28px; height: var(--nav); padding: 0 var(--gutter); font-size: 16px; }
+  nav a { display: flex; align-items: center; height: 100%; text-decoration: none; }
+  nav a.brand { font-size: 26px; font-weight: 700; letter-spacing: -.06em; margin-right: 12px; }
+  nav a:not(.brand)::after { content: "\2193"; margin-left: 5px; }
+  nav a:not(.brand):hover, nav a[aria-current] { box-shadow: inset 0 -5px var(--blue); }
+  .miles {
+    margin-left: auto; padding: 4px 8px; background: var(--ink); color: #fff;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative; overflow: hidden; background: var(--sky);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
+    min-height: min(860px, calc(100vh - 92px)); padding: 32px var(--gutter) 24px;
+  }
+  .track { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .track .line { fill: none; stroke: #fff; stroke-width: 4; }
+  .track .runner { fill: none; stroke-width: 30; stroke-linecap: round; stroke-dasharray: .01 99.99; }
+  .hero > div { position: relative; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .bib {
+    position: relative; width: 216px; padding: 26px 16px 14px; background: #fff; text-align: center;
+    transform: rotate(-4deg); box-shadow: 0 10px 24px rgba(12, 16, 22, .14); transition: transform .25s;
+  }
+  .bib:hover { transform: rotate(3deg) scale(1.03); }
+  .bib::before, .bib::after {
+    content: ""; position: absolute; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--sky);
+  }
+  .bib::before { left: 10px; } .bib::after { right: 10px; }
+  .bib img { display: block; width: 100px; height: 100px; margin: 0 auto; }
+  .bib b { display: block; font-size: 62px; line-height: 1; letter-spacing: -.05em; color: var(--blue); margin-top: 8px; }
+  .bib small { display: block; font-size: 13px; line-height: 1.3; text-transform: uppercase; }
+  .race { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .race .btn { background: #fff; border-color: var(--ink); }
+  .race .btn:hover { background: var(--ink); }
+  .race output { min-height: 1.5em; padding: 0 6px; font-size: 15px; background: var(--sky); }
+  h1 { font-size: clamp(44px, 11.3vw, 190px); line-height: .84; font-weight: 500; letter-spacing: -.065em; margin-left: -.04em; }
+  h1 span { display: block; white-space: nowrap; }
+  .lead {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px 32px; flex-wrap: wrap;
+    margin-top: 28px; padding-top: 16px; border-top: 1.5px solid var(--ink);
+  }
+  .lead p { font-size: 19px; line-height: 1.35; max-width: 32em; }
+  .contact { display: flex; flex-wrap: wrap; gap: 8px; }
+  .contact .btn { background: var(--sky); }
+  .contact .btn:hover { background: var(--ink); }
+  .mail { text-transform: none; }
+
+  /* Sections */
+  section { padding: 88px var(--gutter) 0; }
+  h2 {
+    font-size: clamp(46px, 10vw, 150px); line-height: .88; font-weight: 500; letter-spacing: -.06em;
+    margin-left: -.04em; padding-bottom: 22px;
+  }
+  .entry { padding: 22px 0 44px; border-top: 1.5px solid var(--ink); scroll-margin-top: calc(var(--nav) + 8px); }
+  .head { display: flex; justify-content: space-between; gap: 24px; }
+  h3 { font-size: clamp(26px, 3vw, 40px); line-height: 1; font-weight: 500; letter-spacing: -.04em; }
+  .role { margin-top: 12px; font-weight: 700; }
+  .about { color: var(--muted); }
+  .meta { flex: none; text-align: right; }
+  .meta span { display: block; }
+  .entry ul { margin-top: 20px; padding-left: 20px; max-width: 46em; }
+  .entry li { padding-left: 6px; }
+  .entry li + li { margin-top: 10px; }
+  .entry li::marker { content: "\2192"; color: var(--blue); }
+  .entry li { padding-left: 10px; }
+  .facts { margin-top: 18px; }
+  .facts div { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 6px 0; }
+  dt { color: var(--muted); }
+  #education .entries { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--gutter); }
+  #education .facts div { grid-template-columns: 112px 1fr; }
+
+  /* Project rail */
+  .rail {
+    display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+    margin: 0 calc(var(--gutter) * -1); padding: 4px var(--gutter); scroll-padding: var(--gutter);
+  }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail figure { flex: 0 0 clamp(230px, 24vw, 320px); position: relative; scroll-snap-align: start; color: var(--blue); }
+  .rail svg { display: block; width: 100%; background: var(--tile); fill: currentColor; }
+  .rail svg g { transition: transform .35s; transform-origin: 120px 244px; }
+  .rail figure:hover svg g { transform: scale(1.05); }
+  .rail .cut { fill: var(--tile); }
+  .rail .ln { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; }
+  .rail figcaption { padding: 10px 2px 0; color: var(--ink); font-size: 15px; line-height: 1.4; }
+  .rail figcaption b { display: block; }
+  .rail figcaption a { color: var(--muted); }
+  .dots { position: absolute; left: 8px; top: 8px; display: flex; }
+  .dots button { width: 32px; height: 32px; padding: 7px; border: 0; background: none; }
+  .dots button::before {
+    content: ""; display: block; width: 18px; height: 18px; border-radius: 50%; background: var(--c);
+  }
+  .dots button[aria-pressed="true"]::before { box-shadow: 0 0 0 2px var(--tile), 0 0 0 3.5px var(--ink); }
+  .progress { height: 1.5px; margin: 22px 0 64px; background: #c3cbd4; }
+  .progress i { display: block; width: 30%; height: 4px; background: var(--ink); position: relative; top: -1px; }
+
+  /* Jobs with sticky list */
+  .jobs { display: grid; grid-template-columns: minmax(230px, 29%) 1fr; gap: 0 clamp(24px, 4vw, 64px); }
+  .index { position: sticky; top: calc(var(--nav) + 16px); align-self: start; border-top: 1.5px solid var(--ink); }
+  .index a {
+    display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 0;
+    border-bottom: 1.5px solid var(--ink); text-decoration: none; text-transform: uppercase;
+    font-size: 18px; letter-spacing: -.02em; transition: padding .2s;
+  }
+  .index a:hover, .index a[aria-current] { background: var(--ink); color: #fff; padding: 0 12px; }
+  .index a[aria-current]::after, .index a:hover::after { content: "\2192"; }
+
+  /* Additional */
+  #additional .row { display: grid; grid-template-columns: 29% 1fr; gap: 0 clamp(24px, 4vw, 64px); padding: 20px 0 32px; border-top: 1.5px solid var(--ink); }
+  #additional dt { color: var(--ink); text-transform: uppercase; }
+  #additional .row dd { font-size: 20px; }
+  .loves span {
+    display: block; width: fit-content; max-width: 100%; padding: 0 .12em; margin-left: -.12em;
+    font-size: clamp(34px, 6vw, 88px); line-height: 1.04; letter-spacing: -.055em; text-transform: uppercase;
+    transition: background .15s, color .15s, transform .2s;
+  }
+  .loves span:hover { background: var(--blue); color: #fff; transform: translateX(.2em); }
+  .loves small { font-size: 18px; letter-spacing: 0; text-transform: none; display: inline-block; line-height: 1.3; }
+
+  footer { margin-top: 72px; padding: 40px var(--gutter) 28px; background: var(--blue); color: #fff; }
+  footer p:first-child { font-size: clamp(46px, 10vw, 150px); line-height: .88; letter-spacing: -.06em; text-transform: uppercase; margin-left: -.04em; }
+  footer div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 32px; padding-top: 16px; border-top: 1.5px solid #fff; }
+  footer :focus-visible, .promo:focus-visible { outline-color: #fff; outline-offset: -4px; }
+  footer .btn:hover { background: #fff; border-color: #fff; color: var(--blue); }
+
+  @media (max-width: 760px) {
+    nav { gap: 14px; font-size: 13px; }
+    nav a.brand { display: none; }
+    nav a:not(.brand)::after { content: none; }
+    .promo { font-size: 12px; }
+    .hero { min-height: 640px; }
+    .bib { width: 168px; padding: 22px 12px 12px; }
+    .bib b { font-size: 48px; }
+    .lead p { font-size: 17px; }
+    section { padding-top: 64px; }
+    #education .entries, .jobs, #additional .row { grid-template-columns: 1fr; }
+    #education .facts div, .facts div { grid-template-columns: 1fr; gap: 0; }
+    .index { position: static; margin-bottom: 40px; }
+    .head { flex-direction: column; gap: 8px; }
+    .meta { text-align: left; }
+    .rail figure { flex-basis: 68vw; }
+    #additional dt { margin-bottom: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<a class="promo" href="#interests"><span>NYC Marathon &amp; 4 half marathons</span><span>The interests &rarr;</span></a>
+
+<header class="bar">
+  <nav aria-label="Sections">
+    <a class="brand" href="#top">Zoe Lin</a>
+    <a href="#education">Education</a>
+    <a href="#experience">Experience</a>
+    <a href="#additional">Additional</a>
+    <span class="miles" aria-hidden="true"><span id="miles">0.0</span> mi</span>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <svg class="track" viewBox="0 0 1440 760" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <rect class="line" x="760" y="250" width="420" height="180" rx="90"/>
+      <rect class="line" x="700" y="190" width="540" height="300" rx="150"/>
+      <rect class="line" x="640" y="130" width="660" height="420" rx="210"/>
+      <rect class="line" x="580" y="70" width="780" height="540" rx="270"/>
+      <path class="line" d="M850 70V250"/>
+      <rect class="runner" stroke="#ff5a1f" pathLength="100" x="730" y="220" width="480" height="240" rx="120"/>
+      <rect class="runner" stroke="#1f3fe0" pathLength="100" x="670" y="160" width="600" height="360" rx="180"/>
+      <rect class="runner" stroke="#0c1016" pathLength="100" x="610" y="100" width="720" height="480" rx="240"/>
+    </svg>
+    <div class="top">
+      <div class="bib">
+        <img src="photo.jpeg" width="100" height="100" alt="Portrait of Zoe Lin">
+        <b>2027</b>
+        <small>Columbia Business School</small>
+      </div>
+      <div class="race">
+        <button class="btn" id="go" type="button" hidden>Start a race</button>
+        <output id="result"></output>
+      </div>
+    </div>
+    <div>
+      <h1><span>Zoe </span><span>(Zhuoying) Lin</span></h1>
+      <div class="lead">
+        <p>Columbia MBA candidate in Finance, with a background in architecture and real estate.</p>
+        <div class="contact">
+          <a class="btn mail" href="mailto:ZLin27@gsb.columbia.edu">ZLin27@gsb.columbia.edu</a>
+          <a class="btn" href="https://www.linkedin.com/in/zoe-zhuoying-l-11ba8412b/">LinkedIn</a>
+          <a class="btn" href="https://github.com/Zoelin97/ai-for-biz">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="education" aria-labelledby="h-education">
+    <h2 id="h-education">Education</h2>
+    <div class="entries">
+    <article class="entry">
+      <div class="head">
+        <div>
+          <h3>Columbia Business School</h3>
+          <p class="role">MBA Finance</p>
+          <p class="about">GMAT Focus: 705 (98th percentile)</p>
+        </div>
+        <p class="meta"><span>New York, NY</span> <span>2025 – 2027</span></p>
+      </div>
+      <dl class="facts">
+        <div><dt>Memberships</dt><dd>Real Estate Association, Private Equity Club, Family Business Club, Snow Sports Club</dd></div>
+      </dl>
+    </article>
+    <article class="entry">
+      <div class="head">
+        <div>
+          <h3>Carnegie Mellon University</h3>
+          <p class="role">Bachelor of Architecture, Double Major in Human-Computer Interaction (HCI)</p>
+        </div>
+        <p class="meta"><span>Pittsburgh, PA</span> <span>2015 – 2020</span></p>
+      </div>
+      <dl class="facts">
+        <div><dt>Honors</dt><dd>University Honors, College of Fine Arts Honors, 2018 BLTA Design Charrette Winner</dd></div>
+        <div><dt>Leadership</dt><dd>HCI Panel Director, CMU Summit; Instructor, K-12 Outreach Program; IoT Researcher, CHIMPS Lab</dd></div>
+      </dl>
+    </article>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="h-experience">
+    <h2 id="h-experience">Experience</h2>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <pattern id="win" width="16" height="18" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="8" height="9" fill="#edf1f5"/></pattern>
+    </defs></svg>
+    <div class="rail" id="rail" tabindex="0" role="region" aria-label="Selected projects, scrolls sideways">
+      <figure><svg viewBox="0 0 240 280" aria-hidden="true"><g><path d="M48 100h144v144H48z"/><path fill="url(#win)" d="M56 108h128v90H56z"/><path class="cut" d="M104 212h32v32h-32z"/><path d="M76 66h88v26H76z"/><text class="cut" x="120" y="85" text-anchor="middle" font-size="18" font-weight="700">HOTEL</text></g></svg>
+        <figcaption><b>Branded hotel renovation</b><a href="#junson">Junson Capital</a></figcaption></figure>
+      <figure><svg viewBox="0 0 240 280" aria-hidden="true"><g><path d="M80 36h80v208H80z"/><path fill="url(#win)" d="M80 54h80v162H80z"/><path d="M56 196h24v48H56zM160 196h24v48h-24z"/></g></svg>
+        <figcaption><b>245 Park Avenue, 1.7M SF</b><a href="#kpf">Kohn Pedersen Fox</a></figcaption></figure>
+      <figure><svg viewBox="0 0 240 280" aria-hidden="true"><g><path d="M112 60v130H52zM122 84v106h52z"/><path d="M44 200h144l-22 28H66z"/><path class="ln" d="M28 244q15-12 30 0t30 0 30 0 30 0 30 0 30 0"/></g></svg>
+        <figcaption><b>Marina development, 2.7M SF</b><a href="#kpf">Kohn Pedersen Fox</a></figcaption></figure>
+      <figure><svg viewBox="0 0 240 280" aria-hidden="true"><g><path d="M40 160h160v84H40zM64 112h112v44H64zM88 72h64v36H88z"/><path fill="url(#win)" d="M48 162h144v72H48zM80 108h80v36H80z"/></g></svg>
+        <figcaption><b>Office renovation, 1.2M SF</b><a href="#kpf">Kohn Pedersen Fox</a></figcaption></figure>
+      <figure><svg viewBox="0 0 240 280" aria-hidden="true"><g><circle cx="182" cy="84" r="24"/><path d="M92 176l56-44 56 44zM106 184h84v60h-84z"/><path class="cut" d="M136 204h24v40h-24z"/><path class="ln" d="M60 244q10-60 2-112M62 132q-26-18-40 8M62 132q-14-32-38-24M62 132q18-28 38-14M62 132q26-6 32 18"/></g></svg>
+        <figcaption><b>Destination resort, Central America</b><a href="#scda">SCDA</a></figcaption></figure>
+      <figure><svg viewBox="0 0 240 280" aria-hidden="true"><g><path d="M44 194h104v50H44zM156 194h44v50h-44zM64 138h60v50H64zM132 138h84v50h-84zM36 82h92v50H36zM136 82h44v50h-44z"/><path class="cut" d="M56 206h80v26H56zM168 206h20v26h-20zM76 150h36v26H76zM144 150h60v26h-60zM48 94h68v26H48zM148 94h20v26h-20z"/></g></svg>
+        <figcaption><b>Net zero modular hotel</b><a href="#scda">SCDA</a></figcaption></figure>
+      <figure><svg viewBox="0 0 240 280" aria-hidden="true"><g><path d="M32 108h48v136H32zM96 54h48v190H96zM160 84h48v160h-48z"/><path fill="url(#win)" d="M32 126h48v90H32zM96 72h48v144H96zM160 108h48v108h-48z"/></g></svg>
+        <figcaption><b>Condominium development, China, 4.3M SF</b><a href="#scda">SCDA</a></figcaption></figure>
+      <figure><svg viewBox="0 0 240 280" aria-hidden="true"><g><path d="M96 92h112v152H96z"/><path fill="url(#win)" d="M96 108h112v108H96z"/><path d="M56 112l26 44H68l22 40H74l16 32H62v16H50v-16H22l16-32H22l22-40H30z"/></g></svg>
+        <figcaption><b>Seattle office development, 1.1M SF</b><a href="#ggn">Gustafson Guthrie Nichol</a></figcaption></figure>
+      <figure><svg viewBox="0 0 240 280" aria-hidden="true"><g><path d="M120 72l88 48H32zM40 128h160v14H40zM52 150h20v70H52zM92 150h20v70H92zM128 150h20v70h-20zM168 150h20v70h-20zM36 228h168v16H36z"/></g></svg>
+        <figcaption><b>Historic landmarks, Minnesota, 5 acres</b><a href="#ggn">Gustafson Guthrie Nichol</a></figcaption></figure>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+
+    <div class="jobs">
+      <div class="index" role="navigation" aria-label="Employers">
+        <a href="#junson">Junson Capital</a>
+        <a href="#kpf">Kohn Pedersen Fox</a>
+        <a href="#scda">SCDA</a>
+        <a href="#ggn">Gustafson Guthrie Nichol</a>
+      </div>
+      <div>
+    <article class="entry" id="junson">
+      <div class="head">
+        <div>
+          <h3>Junson Capital</h3>
+          <p class="role">Summer Associate</p>
+          <p class="about">Investment management firm with $5B in global AUM</p>
+        </div>
+        <p class="meta"><span>New York, NY</span> <span>Summer 2026</span></p>
+      </div>
+      <ul>
+        <li>Supported the recapitalization of a multi asset portfolio, coordinating with the advisor to finalize the OM: maintained internal valuation model underpinning pricing position, reconciled financials, and sourced materials to support investor diligence</li>
+        <li>Drafted a standardized institutional investor presentation from asset P&amp;Ls, historical operating performance, and legacy diligence materials, establishing a unified narrative for prospective third-party capital</li>
+        <li>Rebuilt the asset level DCF for a lease renewal on a European asset and ran sensitivity analyses on tenant retention and return thresholds; outputs informed terms in a live negotiation</li>
+        <li>Facilitated the disposition of an asset subject to a ground lease, diligencing transferability with the ground lessor and modeling scenario cash flows to the lessor to evidence tax neutrality and secure counterparty consent</li>
+        <li>Managed the design and build team on a branded hotel renovation, leveling contractor bids and reviewing scope to protect project economics; built a displacement optimization model that set the final phasing schedule and limited revenue disruption</li>
+      </ul>
+    </article>
+    <article class="entry" id="kpf">
+      <div class="head">
+        <div>
+          <h3>Kohn Pedersen Fox Associates</h3>
+          <p class="role">Associate</p>
+          <p class="about">Architecture firm behind 4 of the world’s top 10 high-rises, specializing in cross-border megastructures</p>
+        </div>
+        <p class="meta"><span>New York, NY</span> <span>2022 – 2025</span></p>
+      </div>
+      <ul>
+        <li>Led renovation design for 245 Park Avenue, a 1.7M SF Class A office building, directing 8 external consultants and running area analyses to streamline permit strategy, supporting a 13.5% post-COVID vacancy reduction</li>
+        <li>Won a $20M design mandate for a 2.7M SF marina development, leading a team of 10 across 3 offices to deliver the proposal in 3 weeks; drove the zoning and floor area strategy underpinning the scheme's returns</li>
+        <li>Drove renovation design for a 1.2M SF office asset to support tenant retention and rental growth, running zoning analysis to compress the approvals timeline</li>
+        <li>Produced ground up and repositioning proposals supporting client land acquisition bids, underwriting area efficiency and zoning capacity to accelerate entitlement</li>
+      </ul>
+    </article>
+    <article class="entry" id="scda">
+      <div class="head">
+        <div>
+          <h3>SCDA</h3>
+          <p class="role">Associate</p>
+          <p class="about">Design &amp; development firm in residential and luxury hospitality</p>
+        </div>
+        <p class="meta"><span>New York, NY</span> <span>2021 – 2022</span></p>
+      </div>
+      <ul>
+        <li>Led the design of a destination resort in Central America, clearing entitlements with planning commissions to accelerate the development timeline and negotiating with adjacent landowners to resolve land rights encumbrances</li>
+        <li>Localized a net zero modular hotel product for the U.S. market, reducing production costs 30% through design revisions and resourcing of materials and contractors</li>
+        <li>Spearheaded the design of a 4.3M SF condominium development in China, running area and cost analysis to improve saleable area efficiency and unit mix against community and regulatory constraints</li>
+      </ul>
+    </article>
+    <article class="entry" id="ggn">
+      <div class="head">
+        <div>
+          <h3>Gustafson Guthrie Nichol</h3>
+          <p class="role">Designer</p>
+          <p class="about">Urban planning firm specializing in public landmark projects</p>
+        </div>
+        <p class="meta"><span>Seattle, WA</span> <span>2020 – 2021</span></p>
+      </div>
+      <ul>
+        <li>Drove the public approval process for a 1.1M SF Seattle office development, directing consultants and environmental analysis and presenting to client and community stakeholders to secure project approval</li>
+        <li>Led stakeholder engagement on the restoration of 5 acres of historic landmarks in Minnesota, working with local and cultural representatives to align the project vision with community and heritage requirements</li>
+      </ul>
+    </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="additional" aria-labelledby="h-additional">
+    <h2 id="h-additional">Additional Information</h2>
+    <dl>
+      <div class="row"><dt>Involvements</dt><dd>Urban Land Institute Associate; AIA Associate NY Chapter; New York Road Runners</dd></div>
+      <div class="row"><dt>Skillset</dt><dd>Real estate financial modeling, Project management, Construction management</dd></div>
+      <div class="row" id="interests"><dt>Interests</dt><dd class="loves">
+        <span>Running <small>(NYC Marathon &amp; 4 half marathons)</small></span>
+        <span>Alpine Skiing</span>
+        <span>Woodworking</span>
+        <span>Softball</span>
+        <span>Stand-up Comedy</span>
+      </dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <p>26.2. You made it.</p>
+  <div>
+    <a class="btn mail" href="mailto:ZLin27@gsb.columbia.edu">Say hi: ZLin27@gsb.columbia.edu</a>
+    <a class="btn" href="#top">Run it back &uarr;</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var $ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
+  var byId = function (id) { return document.getElementById(id); };
+
+  // Mark the last link whose target has reached the top of the screen.
+  function mark(links, offset, atEnd) {
+    var current = -1;
+    links.forEach(function (a, i) {
+      if (document.querySelector(a.hash).getBoundingClientRect().top <= offset) current = i;
+    });
+    if (atEnd) current = links.length - 1;
+    links.forEach(function (a, i) {
+      if (i === current) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
+  // Scrolling the whole page covers a marathon: 26.2 miles.
+  var sections = $('nav a:not(.brand)'), firms = $('.index a');
+  function onScroll() {
+    var max = document.documentElement.scrollHeight - innerHeight;
+    var done = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    if (max - scrollY < 2) done = 1;
+    byId('miles').textContent = (done * 26.2).toFixed(1);
+    mark(sections, 180, max > 0 && done === 1);
+    mark(firms, 180, false);
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+
+  // Project rail: progress line and colour swatches.
+  var rail = byId('rail'), progress = byId('progress');
+  function onRail() {
+    var share = rail.clientWidth / rail.scrollWidth;
+    progress.style.width = share * 100 + '%';
+    progress.style.marginLeft = rail.scrollLeft / rail.scrollWidth * 100 + '%';
+  }
+  rail.addEventListener('scroll', onRail, { passive: true });
+  addEventListener('resize', function () { onScroll(); onRail(); });
+
+  var colours = [['Blue', '#1f3fe0'], ['Orange', '#ff5a1f'], ['Black', '#0c1016']];
+  $('.rail figure').forEach(function (fig, n) {
+    var box = document.createElement('div');
+    box.className = 'dots';
+    function pick(i) {
+      fig.style.color = colours[i][1];
+      [].forEach.call(box.children, function (b, j) { b.setAttribute('aria-pressed', i === j); });
+    }
+    colours.forEach(function (c, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.style.setProperty('--c', c[1]);
+      b.setAttribute('aria-label', c[0] + ': ' + fig.querySelector('b').textContent);
+      b.addEventListener('click', function () { pick(i); });
+      box.appendChild(b);
+    });
+    pick([0, 2, 1][n % 3]);
+    fig.appendChild(box);
+  });
+
+  // One lap of the track. The winner is random.
+  var runners = $('.runner'), names = ['Orange', 'Blue', 'Black'], go = byId('go'), result = byId('result');
+  function race() {
+    go.disabled = true;
+    result.textContent = 'And they’re off';
+    var times = runners.map(function () { return 3000 + Math.random() * 1600; });
+    var runs = runners.map(function (r, i) {
+      return r.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -100 }],
+        { duration: times[i], easing: 'cubic-bezier(.35, .1, .5, 1)' }).finished;
+    });
+    Promise.all(runs).then(function () {
+      result.textContent = names[times.indexOf(Math.min.apply(null, times))] + ' wins';
+      go.textContent = 'Race again';
+      go.disabled = false;
+    });
+  }
+  if (runners[0].animate) { go.hidden = false; go.addEventListener('click', race); }
+
+  onScroll(); onRail();
+})();
+</script>
+</body>
+</html>

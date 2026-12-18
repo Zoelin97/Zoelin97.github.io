@@ -1,0 +1,9 @@
+# Never publish
+private/
+cv.pdf
+.env*
+
+# System files
+desktop.ini
+Thumbs.db
+.DS_Store
