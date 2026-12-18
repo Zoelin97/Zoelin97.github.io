@@ -28,9 +28,9 @@ Everything pushed to the repository is public, including files no page links to 
 - **Color:** light and clean. White and pale sky blue, black type, cobalt blue, with small touches of orange.
 - **Type:** very large, tight, uppercase headings in system Helvetica or Arial. Bullets stay in sentence case. No web fonts.
 - **Navigation:** a slim sticky bar with plain text links and a mile counter that reaches 26.2 at the bottom of the page.
-- **Layout:** thin black rules, square tiles, a sideways project rail, and a sticky employer list.
+- **Layout:** thin black rules, square tiles, a filterable portfolio grid, and a sticky employer list.
 - **Play:** running and architecture details (race bib, track, building drawings). Playful copy must not invent facts.
-- **Section order:** follow the CV: contact details, Education, Experience, Additional Information.
+- **Section order:** follow the CV: contact details, Education, Experience, Portfolio (site only, drawn from the CV), Additional Information.
 - **Wording:** keep the CV's job titles, dates, numbers, and bullet text as written.
 
 ## Technical

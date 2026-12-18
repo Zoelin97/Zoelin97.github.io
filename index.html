@@ -122,29 +122,40 @@
   #education .entries { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--gutter); }
   #education .facts div { grid-template-columns: 112px 1fr; }
 
-  /* Project rail */
-  .rail {
-    display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
-    margin: 0 calc(var(--gutter) * -1); padding: 4px var(--gutter); scroll-padding: var(--gutter);
-  }
-  .rail::-webkit-scrollbar { display: none; }
-  .rail figure { flex: 0 0 clamp(230px, 24vw, 320px); position: relative; scroll-snap-align: start; color: var(--blue); }
-  .rail svg { display: block; width: 100%; background: var(--tile); fill: currentColor; }
-  .rail svg g { transition: transform .35s; transform-origin: 120px 244px; }
-  .rail figure:hover svg g { transform: scale(1.05); }
-  .rail .cut { fill: var(--tile); }
-  .rail .ln { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; }
-  .rail figcaption { padding: 10px 2px 0; color: var(--ink); font-size: 15px; line-height: 1.4; }
-  .rail figcaption b { display: block; }
-  .rail figcaption a { color: var(--muted); }
-  .dots { position: absolute; left: 8px; top: 8px; display: flex; }
+  /* Portfolio */
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 16px 0; border-top: 1.5px solid var(--ink); }
+  .filters button { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--ink); border-radius: 5px; background: none; text-transform: uppercase; font-size: 15px; }
+  .filters button:hover, .filters button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .filters output { margin-left: auto; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 6px; }
+  .grid figure { position: relative; color: var(--blue); }
+  .grid figure[hidden] { display: none; }
+  .grid svg, .art svg { display: block; width: 100%; aspect-ratio: 1; background: var(--tile); fill: currentColor; }
+  .grid svg g { transition: transform .35s; transform-origin: 120px 244px; }
+  .grid figure:hover svg g { transform: scale(1.06); }
+  .cut { fill: var(--tile); }
+  .ln { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; }
+  .grid figcaption { padding: 10px 2px 0; color: var(--ink); font-size: 15px; line-height: 1.4; }
+  .grid figcaption span { display: block; }
+  .grid figcaption a { position: relative; z-index: 1; color: var(--muted); }
+  .open { display: block; padding: 0; border: 0; background: none; text-align: left; font-size: 20px; line-height: 1.2; letter-spacing: -.03em; text-transform: uppercase; }
+  .open::after { content: ""; position: absolute; inset: 0; }
+  .open:focus-visible { outline: none; }
+  .open:focus-visible::after { outline: 3px solid var(--blue); outline-offset: -3px; }
+  .note { margin-top: 24px; color: var(--muted); font-size: 14px; }
+  dialog { width: min(1040px, calc(100% - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 1.5px solid var(--ink); color: var(--ink); overflow: auto; }
+  dialog[open] { display: grid; grid-template-columns: 1fr 1fr; }
+  dialog::backdrop { background: rgba(207, 226, 251, .88); }
+  .art { background: var(--tile); display: grid; align-items: center; }
+  .info { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 20px 24px 24px; }
+  .info > .btn { align-self: flex-end; }
+  .steps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 16px; }
+  .dots { position: absolute; z-index: 1; left: 8px; top: 8px; display: flex; }
   .dots button { width: 32px; height: 32px; padding: 7px; border: 0; background: none; }
   .dots button::before {
     content: ""; display: block; width: 18px; height: 18px; border-radius: 50%; background: var(--c);
   }
   .dots button[aria-pressed="true"]::before { box-shadow: 0 0 0 2px var(--tile), 0 0 0 3.5px var(--ink); }
-  .progress { height: 1.5px; margin: 22px 0 64px; background: #c3cbd4; }
-  .progress i { display: block; width: 30%; height: 4px; background: var(--ink); position: relative; top: -1px; }
 
   /* Jobs with sticky list */
   .jobs { display: grid; grid-template-columns: minmax(230px, 29%) 1fr; gap: 0 clamp(24px, 4vw, 64px); }
@@ -176,7 +187,7 @@
   footer .btn:hover { background: #fff; border-color: #fff; color: var(--blue); }
 
   @media (max-width: 760px) {
-    nav { gap: 14px; font-size: 13px; }
+    nav { gap: 8px; justify-content: space-between; font-size: clamp(11.5px, 3.4vw, 14px); }
     nav a.brand { display: none; }
     nav a:not(.brand)::after { content: none; }
     .promo { font-size: 12px; }
@@ -190,7 +201,14 @@
     .index { position: static; margin-bottom: 40px; }
     .head { flex-direction: column; gap: 8px; }
     .meta { text-align: left; }
-    .rail figure { flex-basis: 68vw; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 24px 6px; }
+    .grid svg { padding-top: 34px; }
+    .open { font-size: 16px; }
+    .filters button { padding: 0 11px; font-size: 13px; }
+    .filters output { margin-left: 0; }
+    dialog[open] { grid-template-columns: 1fr; }
+    .art svg { aspect-ratio: 1.5; }
+    .miles { position: fixed; right: 12px; bottom: 12px; padding: 8px 10px; }
     #additional dt { margin-bottom: 8px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -209,6 +227,7 @@
     <a class="brand" href="#top">Zoe Lin</a>
     <a href="#education">Education</a>
     <a href="#experience">Experience</a>
+    <a href="#portfolio">Portfolio</a>
     <a href="#additional">Additional</a>
     <span class="miles" aria-hidden="true"><span id="miles">0.0</span> mi</span>
   </nav>
@@ -285,31 +304,6 @@
   <section id="experience" aria-labelledby="h-experience">
     <h2 id="h-experience">Experience</h2>
 
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-      <pattern id="win" width="16" height="18" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="8" height="9" fill="#edf1f5"/></pattern>
-    </defs></svg>
-    <div class="rail" id="rail" tabindex="0" role="region" aria-label="Selected projects, scrolls sideways">
-      <figure><svg viewBox="0 0 240 280" aria-hidden="true"><g><path d="M48 100h144v144H48z"/><path fill="url(#win)" d="M56 108h128v90H56z"/><path class="cut" d="M104 212h32v32h-32z"/><path d="M76 66h88v26H76z"/><text class="cut" x="120" y="85" text-anchor="middle" font-size="18" font-weight="700">HOTEL</text></g></svg>
-        <figcaption><b>Branded hotel renovation</b><a href="#junson">Junson Capital</a></figcaption></figure>
-      <figure><svg viewBox="0 0 240 280" aria-hidden="true"><g><path d="M80 36h80v208H80z"/><path fill="url(#win)" d="M80 54h80v162H80z"/><path d="M56 196h24v48H56zM160 196h24v48h-24z"/></g></svg>
-        <figcaption><b>245 Park Avenue, 1.7M SF</b><a href="#kpf">Kohn Pedersen Fox</a></figcaption></figure>
-      <figure><svg viewBox="0 0 240 280" aria-hidden="true"><g><path d="M112 60v130H52zM122 84v106h52z"/><path d="M44 200h144l-22 28H66z"/><path class="ln" d="M28 244q15-12 30 0t30 0 30 0 30 0 30 0 30 0"/></g></svg>
-        <figcaption><b>Marina development, 2.7M SF</b><a href="#kpf">Kohn Pedersen Fox</a></figcaption></figure>
-      <figure><svg viewBox="0 0 240 280" aria-hidden="true"><g><path d="M40 160h160v84H40zM64 112h112v44H64zM88 72h64v36H88z"/><path fill="url(#win)" d="M48 162h144v72H48zM80 108h80v36H80z"/></g></svg>
-        <figcaption><b>Office renovation, 1.2M SF</b><a href="#kpf">Kohn Pedersen Fox</a></figcaption></figure>
-      <figure><svg viewBox="0 0 240 280" aria-hidden="true"><g><circle cx="182" cy="84" r="24"/><path d="M92 176l56-44 56 44zM106 184h84v60h-84z"/><path class="cut" d="M136 204h24v40h-24z"/><path class="ln" d="M60 244q10-60 2-112M62 132q-26-18-40 8M62 132q-14-32-38-24M62 132q18-28 38-14M62 132q26-6 32 18"/></g></svg>
-        <figcaption><b>Destination resort, Central America</b><a href="#scda">SCDA</a></figcaption></figure>
-      <figure><svg viewBox="0 0 240 280" aria-hidden="true"><g><path d="M44 194h104v50H44zM156 194h44v50h-44zM64 138h60v50H64zM132 138h84v50h-84zM36 82h92v50H36zM136 82h44v50h-44z"/><path class="cut" d="M56 206h80v26H56zM168 206h20v26h-20zM76 150h36v26H76zM144 150h60v26h-60zM48 94h68v26H48zM148 94h20v26h-20z"/></g></svg>
-        <figcaption><b>Net zero modular hotel</b><a href="#scda">SCDA</a></figcaption></figure>
-      <figure><svg viewBox="0 0 240 280" aria-hidden="true"><g><path d="M32 108h48v136H32zM96 54h48v190H96zM160 84h48v160h-48z"/><path fill="url(#win)" d="M32 126h48v90H32zM96 72h48v144H96zM160 108h48v108h-48z"/></g></svg>
-        <figcaption><b>Condominium development, China, 4.3M SF</b><a href="#scda">SCDA</a></figcaption></figure>
-      <figure><svg viewBox="0 0 240 280" aria-hidden="true"><g><path d="M96 92h112v152H96z"/><path fill="url(#win)" d="M96 108h112v108H96z"/><path d="M56 112l26 44H68l22 40H74l16 32H62v16H50v-16H22l16-32H22l22-40H30z"/></g></svg>
-        <figcaption><b>Seattle office development, 1.1M SF</b><a href="#ggn">Gustafson Guthrie Nichol</a></figcaption></figure>
-      <figure><svg viewBox="0 0 240 280" aria-hidden="true"><g><path d="M120 72l88 48H32zM40 128h160v14H40zM52 150h20v70H52zM92 150h20v70H92zM128 150h20v70h-20zM168 150h20v70h-20zM36 228h168v16H36z"/></g></svg>
-        <figcaption><b>Historic landmarks, Minnesota, 5 acres</b><a href="#ggn">Gustafson Guthrie Nichol</a></figcaption></figure>
-    </div>
-    <div class="progress" aria-hidden="true"><i id="progress"></i></div>
-
     <div class="jobs">
       <div class="index" role="navigation" aria-label="Employers">
         <a href="#junson">Junson Capital</a>
@@ -384,6 +378,56 @@
     </div>
   </section>
 
+  <section id="portfolio" aria-labelledby="h-portfolio">
+    <h2 id="h-portfolio">Portfolio</h2>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <pattern id="win" width="16" height="18" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="8" height="9" fill="#edf1f5"/></pattern>
+    </defs></svg>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="hospitality" aria-pressed="false">Hospitality</button>
+      <button type="button" data-filter="office" aria-pressed="false">Office</button>
+      <button type="button" data-filter="residential" aria-pressed="false">Residential</button>
+      <button type="button" data-filter="public" aria-pressed="false">Waterfront &amp; landmarks</button>
+      <output id="count">9 projects</output>
+    </div>
+    <div class="grid" id="grid">
+      <figure data-type="hospitality" data-job="junson" data-item="4"><svg viewBox="0 0 240 280" aria-hidden="true"><g><path d="M48 100h144v144H48z"/><path fill="url(#win)" d="M56 108h128v90H56z"/><path class="cut" d="M104 212h32v32h-32z"/><path d="M76 66h88v26H76z"/><text class="cut" x="120" y="85" text-anchor="middle" font-size="18" font-weight="700">HOTEL</text></g></svg>
+        <figcaption><button class="open" type="button">Branded hotel renovation</button><a href="#junson">Junson Capital</a></figcaption></figure>
+      <figure data-type="office" data-job="kpf" data-item="0"><svg viewBox="0 0 240 280" aria-hidden="true"><g><path d="M80 36h80v208H80z"/><path fill="url(#win)" d="M80 54h80v162H80z"/><path d="M56 196h24v48H56zM160 196h24v48h-24z"/></g></svg>
+        <figcaption><button class="open" type="button">245 Park Avenue</button><span>1.7M SF</span><a href="#kpf">Kohn Pedersen Fox</a></figcaption></figure>
+      <figure data-type="public" data-job="kpf" data-item="1"><svg viewBox="0 0 240 280" aria-hidden="true"><g><path d="M112 60v130H52zM122 84v106h52z"/><path d="M44 200h144l-22 28H66z"/><path class="ln" d="M28 244q15-12 30 0t30 0 30 0 30 0 30 0 30 0"/></g></svg>
+        <figcaption><button class="open" type="button">Marina development</button><span>2.7M SF</span><a href="#kpf">Kohn Pedersen Fox</a></figcaption></figure>
+      <figure data-type="office" data-job="kpf" data-item="2"><svg viewBox="0 0 240 280" aria-hidden="true"><g><path d="M40 160h160v84H40zM64 112h112v44H64zM88 72h64v36H88z"/><path fill="url(#win)" d="M48 162h144v72H48zM80 108h80v36H80z"/></g></svg>
+        <figcaption><button class="open" type="button">Office renovation</button><span>1.2M SF</span><a href="#kpf">Kohn Pedersen Fox</a></figcaption></figure>
+      <figure data-type="hospitality" data-job="scda" data-item="0"><svg viewBox="0 0 240 280" aria-hidden="true"><g><circle cx="182" cy="84" r="24"/><path d="M92 176l56-44 56 44zM106 184h84v60h-84z"/><path class="cut" d="M136 204h24v40h-24z"/><path class="ln" d="M60 244q10-60 2-112M62 132q-26-18-40 8M62 132q-14-32-38-24M62 132q18-28 38-14M62 132q26-6 32 18"/></g></svg>
+        <figcaption><button class="open" type="button">Destination resort</button><span>Central America</span><a href="#scda">SCDA</a></figcaption></figure>
+      <figure data-type="hospitality" data-job="scda" data-item="1"><svg viewBox="0 0 240 280" aria-hidden="true"><g><path d="M44 194h104v50H44zM156 194h44v50h-44zM64 138h60v50H64zM132 138h84v50h-84zM36 82h92v50H36zM136 82h44v50h-44z"/><path class="cut" d="M56 206h80v26H56zM168 206h20v26h-20zM76 150h36v26H76zM144 150h60v26h-60zM48 94h68v26H48zM148 94h20v26h-20z"/></g></svg>
+        <figcaption><button class="open" type="button">Net zero modular hotel</button><span>U.S. market</span><a href="#scda">SCDA</a></figcaption></figure>
+      <figure data-type="residential" data-job="scda" data-item="2"><svg viewBox="0 0 240 280" aria-hidden="true"><g><path d="M32 108h48v136H32zM96 54h48v190H96zM160 84h48v160h-48z"/><path fill="url(#win)" d="M32 126h48v90H32zM96 72h48v144H96zM160 108h48v108h-48z"/></g></svg>
+        <figcaption><button class="open" type="button">Condominium development</button><span>4.3M SF, China</span><a href="#scda">SCDA</a></figcaption></figure>
+      <figure data-type="office" data-job="ggn" data-item="0"><svg viewBox="0 0 240 280" aria-hidden="true"><g><path d="M96 92h112v152H96z"/><path fill="url(#win)" d="M96 108h112v108H96z"/><path d="M56 112l26 44H68l22 40H74l16 32H62v16H50v-16H22l16-32H22l22-40H30z"/></g></svg>
+        <figcaption><button class="open" type="button">Seattle office development</button><span>1.1M SF</span><a href="#ggn">Gustafson Guthrie Nichol</a></figcaption></figure>
+      <figure data-type="public" data-job="ggn" data-item="1"><svg viewBox="0 0 240 280" aria-hidden="true"><g><path d="M120 72l88 48H32zM40 128h160v14H40zM52 150h20v70H52zM92 150h20v70H92zM128 150h20v70h-20zM168 150h20v70h-20zM36 228h168v16H36z"/></g></svg>
+        <figcaption><button class="open" type="button">Historic landmarks</button><span>5 acres, Minnesota</span><a href="#ggn">Gustafson Guthrie Nichol</a></figcaption></figure>
+    </div>
+    <p class="note">Drawings are illustrations, not images of the projects.</p>
+  </section>
+
+  <dialog id="project" aria-labelledby="p-title">
+    <div class="art" id="p-art"></div>
+    <div class="info">
+      <button class="btn" id="p-close" type="button">Close</button>
+      <h3 id="p-title"></h3>
+      <p class="about" id="p-meta"></p>
+      <p id="p-text"></p>
+      <div class="steps">
+        <button class="btn" id="p-prev" type="button">&larr; Previous</button>
+        <button class="btn" id="p-next" type="button">Next &rarr;</button>
+      </div>
+    </div>
+  </dialog>
+
   <section id="additional" aria-labelledby="h-additional">
     <h2 id="h-additional">Additional Information</h2>
     <dl>
@@ -438,18 +482,45 @@
   }
   addEventListener('scroll', onScroll, { passive: true });
 
-  // Project rail: progress line and colour swatches.
-  var rail = byId('rail'), progress = byId('progress');
-  function onRail() {
-    var share = rail.clientWidth / rail.scrollWidth;
-    progress.style.width = share * 100 + '%';
-    progress.style.marginLeft = rail.scrollLeft / rail.scrollWidth * 100 + '%';
-  }
-  rail.addEventListener('scroll', onRail, { passive: true });
-  addEventListener('resize', function () { onScroll(); onRail(); });
+  addEventListener('resize', onScroll);
 
+  // Portfolio: filters, and a detail view that reuses the CV bullet.
+  var figs = $('#grid figure'), filters = $('.filters button'), dialog = byId('project'), shown = 0;
+  filters.forEach(function (f) {
+    f.addEventListener('click', function () {
+      filters.forEach(function (o) { o.setAttribute('aria-pressed', o === f); });
+      figs.forEach(function (g) { g.hidden = f.dataset.filter !== 'all' && g.dataset.type !== f.dataset.filter; });
+      var n = visible().length;
+      byId('count').textContent = n + (n === 1 ? ' project' : ' projects');
+      onScroll();
+    });
+  });
+  function visible() { return figs.filter(function (g) { return !g.hidden; }); }
+  function show(i) {
+    var list = visible();
+    shown = (i + list.length) % list.length;
+    var g = list[shown], job = byId(g.dataset.job), place = g.querySelector('figcaption span');
+    var art = byId('p-art');
+    art.replaceChildren(g.querySelector('svg, img').cloneNode(true));
+    art.style.color = g.style.color;
+    byId('p-title').textContent = g.querySelector('.open').textContent;
+    byId('p-meta').textContent = [place && place.textContent, g.querySelector('figcaption a').textContent,
+      job.querySelector('.role').textContent, job.querySelector('.meta span:last-child').textContent]
+      .filter(Boolean).join(' / ');
+    byId('p-text').textContent = job.querySelectorAll('li')[g.dataset.item].textContent;
+    byId('p-prev').hidden = byId('p-next').hidden = list.length < 2;
+  }
+  figs.forEach(function (g) {
+    g.querySelector('.open').addEventListener('click', function () { show(visible().indexOf(g)); dialog.showModal(); });
+  });
+  byId('p-close').addEventListener('click', function () { dialog.close(); });
+  byId('p-prev').addEventListener('click', function () { show(shown - 1); });
+  byId('p-next').addEventListener('click', function () { show(shown + 1); });
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+
+  // Colour swatches.
   var colours = [['Blue', '#1f3fe0'], ['Orange', '#ff5a1f'], ['Black', '#0c1016']];
-  $('.rail figure').forEach(function (fig, n) {
+  figs.forEach(function (fig, n) {
     var box = document.createElement('div');
     box.className = 'dots';
     function pick(i) {
@@ -460,7 +531,7 @@
       var b = document.createElement('button');
       b.type = 'button';
       b.style.setProperty('--c', c[1]);
-      b.setAttribute('aria-label', c[0] + ': ' + fig.querySelector('b').textContent);
+      b.setAttribute('aria-label', c[0] + ': ' + fig.querySelector('.open').textContent);
       b.addEventListener('click', function () { pick(i); });
       box.appendChild(b);
     });
@@ -486,7 +557,7 @@
   }
   if (runners[0].animate) { go.hidden = false; go.addEventListener('click', race); }
 
-  onScroll(); onRail();
+  onScroll();
 })();
 </script>
 </body>
